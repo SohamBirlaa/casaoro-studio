@@ -34,5 +34,27 @@ jobs:
         with:
           gradle-version: "8.13"
 
-      - name: Run ktlint, detekt, and unit tests
-        run: gradle ktlintCheck detekt testDebugUnitTest --no-daemon
+      - name: Run ktlint and detekt
+        run: gradle ktlintCheck detekt --no-daemon
+
+      - name: Run unit & Robolectric Compose tests
+        run: gradle testDebugUnitTest --no-daemon
+
+      - name: Assemble debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-reports
+          path: android/app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+
+      - name: Upload debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: casaoro-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: warn

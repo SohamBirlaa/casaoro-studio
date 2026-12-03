@@ -17,6 +17,8 @@ complexity:
   LongMethod:
     active: true
     threshold: 80
+    ignoreAnnotated: ["Composable"]
   TooManyFunctions:
     active: true
     thresholdInFiles: 25
+    ignoreAnnotated: ["Composable"]
