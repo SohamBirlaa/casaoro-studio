@@ -8,6 +8,7 @@ firebase-service-account*.json
 
 # Graphify runtime cache
 graphify-out/
+docs/graph/cache/
 
 # Python
 __pycache__/

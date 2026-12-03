@@ -1,4 +1,9 @@
 @echo off
 setlocal
-echo Seed script (app.db.seed) will be implemented in Phase 4 alongside User and Catalog models.
-exit /b 0
+pushd "%~dp0\..\backend"
+
+echo Running CasaOro Studio database seed...
+call conda run -n casaoro python -m app.db.seed
+set SEED_ERR=%errorlevel%
+popd
+exit /b %SEED_ERR%

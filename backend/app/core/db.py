@@ -1,8 +1,9 @@
 """Async SQLAlchemy 2.x engine, session factory, and declarative base."""
 
 from collections.abc import AsyncIterator
+from datetime import datetime
 
-from sqlalchemy import text
+from sqlalchemy import TIMESTAMP, text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -16,6 +17,10 @@ from app.core.config import get_settings
 
 class Base(DeclarativeBase):
     """Declarative base for all CasaOro SQLAlchemy ORM models."""
+
+    type_annotation_map = {
+        datetime: TIMESTAMP(timezone=True),
+    }
 
 
 def create_engine() -> AsyncEngine:

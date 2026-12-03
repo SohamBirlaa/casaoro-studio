@@ -12,6 +12,9 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.v1.auth import router as auth_router
+from app.api.v1.catalog import router as catalog_router
+from app.api.v1.users import router as users_router
 from app.core.config import get_settings
 from app.core.db import check_database_ready, engine, get_db
 from app.core.errors import register_exception_handlers
@@ -60,6 +63,10 @@ def create_app() -> FastAPI:
         return response
 
     register_exception_handlers(app)
+
+    app.include_router(auth_router)
+    app.include_router(users_router)
+    app.include_router(catalog_router)
 
     @app.get("/health", tags=["health"])
     async def health() -> dict[str, str]:
