@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+*.env.local
+google-services.json
+*.jks
+*.keystore
+firebase-service-account*.json
+
+# Graphify runtime cache
+graphify-out/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Android / Gradle
+android/.gradle/
+android/.idea/
+android/local.properties
+android/**/build/
+*.iml
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db

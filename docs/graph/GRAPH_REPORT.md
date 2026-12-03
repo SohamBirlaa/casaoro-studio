@@ -1,86 +1,124 @@
-# Graph Report - oron_mvp  (2026-12-03)
+# Graph Report - oron_mvp  (2026-12-04)
 
 ## Corpus Check
-- Corpus is ~22,012 words - fits in a single context window. You may not need a graph.
+- Corpus is ~24,600 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 37 nodes · 48 edges · 6 communities (5 shown, 1 thin omitted)
-- Extraction: 73% EXTRACTED · 27% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.92)
+- 273 nodes · 322 edges · 28 communities (11 shown, 17 thin omitted)
+- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- System Architecture, API & ADRs
-- Security, Oro Agent & Governance
-- Product Scope & Client Brand
-- Product Scope & Client Brand
-- Design System, Motion & UI Screens
-- Product Scope & Client Brand
+- FastAPI Backend & Migrations
+- FastAPI Backend & Migrations
+- FastAPI Backend & Migrations
+- Android Compose & Tests
+- Android Compose & Tests
+- Android Compose & Tests
+- FastAPI Backend & Migrations
+- FastAPI Backend & Migrations
+- Infra & CI Pipelines
+- Android Compose & Tests
+- Android Compose & Tests
+- FastAPI Backend & Migrations
+- FastAPI Backend & Migrations
+- Android Compose & Tests
+- Design System & UI Screens
+- Architecture, PRD & Governance
+- Architecture, PRD & Governance
 
 ## God Nodes (most connected - your core abstractions)
-1. `Product Requirements Document (PRD)` - 9 edges
-2. `The Casaoro & Orion Furniture` - 5 edges
-3. `System Architecture & ERD` - 5 edges
-4. `Core Sequence Flows (Auth, Chat, 2D->3D)` - 5 edges
-5. `Design System (Warm Luxury Light/Dark)` - 5 edges
-6. `JWT Auth & RBAC Spec` - 4 edges
-7. `REST & SSE API Reference (/api/v1)` - 4 edges
-8. `Clickable Screen Inventory (S01-S15)` - 4 edges
-9. `AGENTS.md Master Governance` - 4 edges
-10. `Shared 2D/3D Layout JSON Contract` - 3 edges
+1. `create_app()` - 15 edges
+2. `get_settings()` - 9 edges
+3. `register_exception_handlers()` - 7 edges
+4. `postgres` - 7 edges
+5. `backend` - 7 edges
+6. `backend-quality-and-tests` - 6 edges
+7. `check_database_ready()` - 6 edges
+8. `lifespan()` - 6 edges
+9. `steps` - 5 edges
+10. `postgres` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Security & AI Guardrails Rule` --conceptually_related_to--> `ADR-004 Auth, Refresh Rotation & RBAC`  [INFERRED]
-  .agent/rules/security.md → docs/adr/004-auth-jwt-rotation-and-rbac.md
-- `Design System (Warm Luxury Light/Dark)` --implements--> `Design System & Motion Rule`  [EXTRACTED]
-  docs/DESIGN_SYSTEM.md → .agent/rules/design.md
-- `ADR-001 Tech Stack & Pinned Versions` --references--> `Context7-Before-Coding Rule`  [EXTRACTED]
-  docs/adr/001-tech-stack-and-pinned-versions.md → AGENTS.md
-- `Security & AI Guardrails Rule` --conceptually_related_to--> `ADR-003 Groq Tool Calling & Free-Tier Resilience`  [INFERRED]
-  .agent/rules/security.md → docs/adr/003-groq-llm-tool-calling-and-rate-limits.md
-- `AGENTS.md Master Governance` --references--> `The Casaoro & Orion Furniture`  [EXTRACTED]
-  AGENTS.md → docs/CLIENT_CONTEXT.md
+- `create_app()` --implements--> `REST & SSE API Reference (/api/v1)`  [INFERRED]
+  backend/app/main.py → docs/API.md
+- `CasaOroApp` --implements--> `ADR-001 Tech Stack & Pinned Versions`  [INFERRED]
+  android/app/src/main/java/com/casaoro/studio/CasaOroApp.kt → docs/adr/001-tech-stack-and-pinned-versions.md
+- `GitHub Actions Android CI` --conceptually_related_to--> `ADR-001 Tech Stack & Pinned Versions`  [INFERRED]
+  .github/workflows/android-ci.yml → docs/adr/001-tech-stack-and-pinned-versions.md
+- `AGENTS.md Master Governance` --references--> `Execution Roadmap (Phases 2-14)`  [INFERRED]
+  AGENTS.md → docs/ROADMAP.md
+- `create_app()` --calls--> `get_settings()`  [EXTRACTED]
+  backend/app/main.py → backend/app/core/config.py
 
-## Communities (6 total, 1 thin omitted)
+## Import Cycles
+- None detected.
 
-### Community 0 - "System Architecture, API & ADRs"
+## Communities (28 total, 17 thin omitted)
+
+### Community 0 - "FastAPI Backend & Migrations"
+Cohesion: 0.07
+Nodes (8): do_run_migrations(), run_async_migrations(), run_migrations_offline(), run_migrations_online(), get_settings(), Settings, Base, create_engine()
+
+### Community 1 - "FastAPI Backend & Migrations"
+Cohesion: 0.09
+Nodes (10): check_database_ready(), get_db(), configure_logging(), create_app(), health_ready(), lifespan(), test_health_ok_returns_request_id(), test_health_ready_ok_when_db_responds() (+2 more)
+
+### Community 2 - "FastAPI Backend & Migrations"
+Cohesion: 0.08
+Nodes (23): defaults, env, runs-on, services, steps, run, DATABASE_URL, GROQ_API_KEY (+15 more)
+
+### Community 4 - "Android Compose & Tests"
+Cohesion: 0.10
+Nodes (20): defaults, runs-on, steps, run, jobs, android-lint-and-unit-tests, name, on (+12 more)
+
+### Community 5 - "Android Compose & Tests"
+Cohesion: 0.10
+Nodes (19): build, maxIssues, complexity, LongMethod, TooManyFunctions, active, ignoreAnnotated, active (+11 more)
+
+### Community 6 - "FastAPI Backend & Migrations"
+Cohesion: 0.15
+Nodes (7): AppError, ErrorBody, ErrorDetail, ErrorEnvelope, register_exception_handlers(), handle_app_error(), handle_validation_error()
+
+### Community 7 - "FastAPI Backend & Migrations"
+Cohesion: 0.12
+Nodes (16): GitHub Actions Backend CI, build, container_name, depends_on, env_file, environment, ports, context (+8 more)
+
+### Community 8 - "Infra & CI Pipelines"
+Cohesion: 0.14
+Nodes (14): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, interval, retries, test, timeout, container_name (+6 more)
+
+### Community 9 - "Android Compose & Tests"
 Cohesion: 0.27
-Nodes (5): REST & SSE API Reference (/api/v1), Core Sequence Flows (Auth, Chat, 2D->3D), System Architecture & ERD, JWT Auth & RBAC Spec, Oro AI Design Concierge
+Nodes (6): CasaOroApp, GitHub Actions Android CI, REST & SSE API Reference (/api/v1), System Architecture & ERD, The Casaoro & Orion Furniture, Product Requirements Document (PRD)
 
-### Community 1 - "Security, Oro Agent & Governance"
-Cohesion: 0.33
-Nodes (5): Code Style & CMD Compatibility Rule, Security & AI Guardrails Rule, Add Endpoint Workflow, New Feature Workflow, Release Check Workflow
+### Community 11 - "FastAPI Backend & Migrations"
+Cohesion: 0.25
+Nodes (8): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, env, image, options, ports, postgres
 
-### Community 2 - "Product Scope & Client Brand"
-Cohesion: 0.33
-Nodes (5): AGENTS.md Master Governance, The Casaoro & Orion Furniture, Delhi Showroom & Gurugram Factory, CasaOro Studio MVP Scope, Repository README & CMD Quickstart
-
-### Community 3 - "Product Scope & Client Brand"
-Cohesion: 0.33
-Nodes (6): 4-Step Design Process, Home Furniture Categories, Interior Design Services, Office Furniture Categories, Personas: Customer, Admin, Designer, Product Requirements Document (PRD)
-
-### Community 4 - "Design System, Motion & UI Screens"
-Cohesion: 0.60
-Nodes (5): Design System & Motion Rule, Add Screen Workflow, Design System (Warm Luxury Light/Dark), Motion & Lottie Spec, Clickable Screen Inventory (S01-S15)
+### Community 14 - "Design System & UI Screens"
+Cohesion: 0.67
+Nodes (3): Design System (Warm Luxury Light/Dark), Motion & Lottie Spec, Clickable Screen Inventory (S01-S15)
 
 ## Knowledge Gaps
-- **9 isolated node(s):** `4-Step Design Process`, `Home Furniture Categories`, `Office Furniture Categories`, `Interior Design Services`, `Delhi Showroom & Gurugram Factory` (+4 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 10 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **8 isolated node(s):** `casaoro-studio-backend`, `The Casaoro & Orion Furniture`, `Design System (Warm Luxury Light/Dark)`, `Motion & Lottie Spec`, `Execution Roadmap (Phases 2-14)` (+3 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 151 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **17 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Product Requirements Document (PRD)` connect `Product Scope & Client Brand` to `System Architecture, API & ADRs`, `Product Scope & Client Brand`, `Design System, Motion & UI Screens`, `Product Scope & Client Brand`?**
-  _High betweenness centrality (0.443) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `Product Requirements Document (PRD)` (e.g. with `System Architecture & ERD` and `Clickable Screen Inventory (S01-S15)`) actually correct?**
-  _`Product Requirements Document (PRD)` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `4-Step Design Process`, `Home Furniture Categories`, `Office Furniture Categories` to the rest of the system?**
-  _9 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Why does `The Casaoro & Orion Furniture` connect `Product Scope & Client Brand` to `Product Scope & Client Brand`, `Design System, Motion & UI Screens`?**
-  _High betweenness centrality (0.300) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `System Architecture & ERD` (e.g. with `REST & SSE API Reference (/api/v1)` and `Product Requirements Document (PRD)`) actually correct?**
-  _`System Architecture & ERD` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Why does `Design System (Warm Luxury Light/Dark)` connect `Design System, Motion & UI Screens` to `Product Scope & Client Brand`?**
-  _High betweenness centrality (0.256) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `Design System (Warm Luxury Light/Dark)` (e.g. with `Motion & Lottie Spec` and `Clickable Screen Inventory (S01-S15)`) actually correct?**
-  _`Design System (Warm Luxury Light/Dark)` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `create_app()` connect `FastAPI Backend & Migrations` to `FastAPI Backend & Migrations`, `Android Compose & Tests`, `FastAPI Backend & Migrations`?**
+  _High betweenness centrality (0.128) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `create_app()` (e.g. with `lifespan()` and `REST & SSE API Reference (/api/v1)`) actually correct?**
+  _`create_app()` has 2 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `casaoro-studio-backend`, `The Casaoro & Orion Furniture`, `Design System (Warm Luxury Light/Dark)` to the rest of the system?**
+  _8 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `FastAPI Backend & Migrations` be split into smaller, more focused modules?**
+  _Cohesion score 0.06685633001422475 - nodes in this community are weakly interconnected._
+- **Why does `System Architecture & ERD` connect `Android Compose & Tests` to `FastAPI Backend & Migrations`?**
+  _High betweenness centrality (0.114) - this node is a cross-community bridge._
+- **Should `FastAPI Backend & Migrations` be split into smaller, more focused modules?**
+  _Cohesion score 0.08571428571428572 - nodes in this community are weakly interconnected._
+- **Why does `REST & SSE API Reference (/api/v1)` connect `Android Compose & Tests` to `FastAPI Backend & Migrations`?**
+  _High betweenness centrality (0.109) - this node is a cross-community bridge._

@@ -4,15 +4,29 @@
 Built for **The Casaoro & Orion Furniture** (New Delhi & Gurugram) — *"Designing your dream spaces"*.
 
 ## Status
-- **Current Phase:** Phase 0 — Tooling Bootstrap (Docs & Agent Setup; application code starts after Phase 1 PRD & Architecture approval).
-- **Verified Client Context:** See [`docs/CLIENT_CONTEXT.md`](docs/CLIENT_CONTEXT.md).
-- **Master Agent Rules:** See [`AGENTS.md`](AGENTS.md).
+- **Current Phase:** Phase 3 — Repository Skeleton, Docker Compose, Alembic Baseline & CI Workflows.
+- **Docs:** [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Design System](docs/DESIGN_SYSTEM.md) · [Motion](docs/MOTION.md) · [Screen Inventory](docs/SCREEN_INVENTORY.md) · [Roadmap](docs/ROADMAP.md)
+- **Master Agent Rules:** [`AGENTS.md`](AGENTS.md)
 
-## Windows CMD Quickstart (Anaconda `casaoro` env)
+## Windows CMD Quickstart (Anaconda `casaoro` env + Docker Desktop)
 
-```cmd
-conda create -n casaoro python=3.11 -y
-conda activate casaoro
-```
+1. Ensure the `casaoro` Python 3.11 conda env exists and Docker Desktop is running:
+   ```cmd
+   conda create -n casaoro python=3.11 -y
+   ```
+2. Bootstrap dependencies, PostgreSQL, and Alembic baseline:
+   ```cmd
+   scripts\setup.bat
+   ```
+3. Start PostgreSQL + FastAPI backend containers:
+   ```cmd
+   scripts\run.bat
+   ```
+4. Run backend quality gates (`ruff`, `mypy`, `pytest`):
+   ```cmd
+   scripts\test.bat
+   ```
 
-*(Backend, Android, Docker Compose, and `scripts\setup.bat` / `scripts\run.bat` will be scaffolded in Phase 3 after Phase 1 & Phase 2 approvals.)*
+## Android Studio Setup
+Open `android/` in Android Studio (JDK 17, Android SDK `compileSdk = 36`, `minSdk = 24`).
+For FCM push notifications, follow [`infra/fcm_setup.md`](infra/fcm_setup.md).

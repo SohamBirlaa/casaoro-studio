@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: casaoro-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-casaoro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-casaoro_dev_password_change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-casaoro_studio}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - casaoro_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-casaoro} -d ${POSTGRES_DB:-casaoro_studio}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: casaoro-backend
+    env_file:
+      - ../backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-casaoro}:${POSTGRES_PASSWORD:-casaoro_dev_password_change_me}@postgres:5432/${POSTGRES_DB:-casaoro_studio}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  casaoro_pg_data:
