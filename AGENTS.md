@@ -14,6 +14,10 @@
 - **4-Step Process (App Backbone):** `01. Initial Consultation` → `02. Design Planning (3D renderings)` → `03. Project Execution` → `04. Final Review`.
 - **Presence & Contact:** `+91-9990984545` (WhatsApp enabled), `Siddharth@theorionfurniture.com`. Showroom/Office: `69/6A, First Floor, Rama Road Industrial Area, New Delhi - 110015 (Near Kirti Nagar Metro Station)`. Factory: `Plot No - 52, Bajghera, Sector-112, Gurugram - 122017`.
 - **Brand Voice:** Warm, premium, client-centered, craftsmanship-driven. Never salesy, never overly techy.
+- **Repository Agent Folders:**
+  - `.agent/` — Always-on workspace rules (`rules/`), slash-command workflows (`workflows/`), and skill index (`skills/README.md`).
+  - `.agents/` — Installed Antigravity skills directory (`.agents/skills/ui-ux-pro-max/` and companion design skills installed via `uipro init --ai antigravity`).
+- **Brand Copy Rule:** Never use the founder's personal name or unverified website template names in app-facing copy, UI strings, demo accounts, or AI persona prompts. Use **The Casaoro & Orion Furniture** and verified location/phone channels (`+91-9990984545`, Delhi showroom, Gurugram factory).
 
 ---
 
